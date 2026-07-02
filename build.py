@@ -8,10 +8,16 @@ import zlib, struct, json, zipfile, hashlib, io, os
 CRESTS  = ["crest_rare", "crest_legendary", "crest_eternal"]  # matches Crest.Tier keys (crest_<key>)
 GEMS    = ["gem_atk", "gem_hp", "gem_lifesteal", "gem_leg_atk", "gem_leg_hp", "gem_eternal", "gem_eternal_hp", "gem_eternal_lifesteal"]  # matches Gem.modelKey()/TEXTURED_GEMS; add a key when its <key>.png ships
 WEAPONS = ["dagger"]  # dlloot setItemModel("dlforge:<key>") on weapon-class items; handheld parent so it holds like a tool
+FOODS   = ["food_miner_platter", "food_spring_cake", "food_warrior_feast"]  # Chef shop foods (MythicMobs ChefFoods.yml Options.ItemModel)
+CURRENCY = ["coin_gold", "coin_platinum"]  # GUI icons for gold/platinum rewards (DLPass item-model etc.)
+KEYS    = ["key_crypt"]  # CrazyCrates CryptCache physical key (Model Namespace/Id) + DLPass key icons
 # (folder, [keys], model-parent) — each key needs <folder>/<key>.png; emits dlforge:<key> texture+model+item-definition
 ITEM_TEX = [("crest-textures", CRESTS, "item/generated"),
             ("gem-textures", GEMS, "item/generated"),
-            ("weapon-textures", WEAPONS, "item/handheld")]
+            ("weapon-textures", WEAPONS, "item/handheld"),
+            ("food-textures", FOODS, "item/generated"),
+            ("currency-textures", CURRENCY, "item/generated"),
+            ("key-textures", KEYS, "item/generated")]
 
 def transparent_png(w, h):
     def chunk(tag, data):
@@ -59,7 +65,7 @@ with zipfile.ZipFile("no-clouds.zip") as z:
         for c in keys:
             cp = z.read(f"assets/dlforge/textures/item/{c}.png")
             assert cp[:8] == b"\x89PNG\r\n\x1a\n", f"bad png {c}"
-            w, h = struct.unpack(">II", cp[16:24]); assert w == h and w in (32, 64), f"{c} not 32/64 square ({w}x{h})"
+            w, h = struct.unpack(">II", cp[16:24]); assert w == h and w in (32, 64, 128), f"{c} not 32/64/128 square ({w}x{h})"
             json.loads(z.read(f"assets/dlforge/models/item/{c}.json"))
             assert json.loads(z.read(f"assets/dlforge/items/{c}.json"))["model"]["model"] == f"dlforge:item/{c}"
 print("self-check OK")
