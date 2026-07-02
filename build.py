@@ -8,7 +8,7 @@ import zlib, struct, json, zipfile, hashlib, io, os
 CRESTS  = ["crest_rare", "crest_legendary", "crest_eternal"]  # matches Crest.Tier keys (crest_<key>)
 GEMS    = ["gem_atk", "gem_hp", "gem_lifesteal", "gem_leg_atk", "gem_leg_hp", "gem_eternal", "gem_eternal_hp", "gem_eternal_lifesteal"]  # matches Gem.modelKey()/TEXTURED_GEMS; add a key when its <key>.png ships
 WEAPONS = ["dagger"]  # dlloot setItemModel("dlforge:<key>") on weapon-class items; handheld parent so it holds like a tool
-FOODS   = ["food_miner_platter", "food_spring_cake", "food_warrior_feast"]  # Chef shop foods (MythicMobs ChefFoods.yml Options.ItemModel)
+FOODS   = ["food_miner_platter", "food_spring_cake", "food_warrior_feast", "food_diver_catch"]  # Chef shop foods (MythicMobs ChefFoods.yml Options.ItemModel)
 CURRENCY = ["coin_gold", "coin_platinum"]  # GUI icons for gold/platinum rewards (DLPass item-model etc.)
 KEYS    = ["key_crypt"]  # CrazyCrates CryptCache physical key (Model Namespace/Id) + DLPass key icons
 # (folder, [keys], model-parent) — each key needs <folder>/<key>.png; emits dlforge:<key> texture+model+item-definition
