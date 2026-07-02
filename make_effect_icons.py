@@ -83,12 +83,30 @@ def orb():
         pix[y][x] = (255, 255, 255, 255)
     return pix
 
+def globalize(pix):
+    """Global-booster variant: shrink the base icon toward center and ring it with a cyan
+    aura (dashed circle), so personal and global read as siblings at HUD size."""
+    out = blank()
+    for y in range(S):  # nearest-neighbour shrink to ~14/18, centered
+        for x in range(S):
+            sx, sy = round((x - 8.5) * 18 / 14 + 8.5), round((y - 8.5) * 18 / 14 + 8.5)
+            if 0 <= sx < S and 0 <= sy < S:
+                out[y][x] = pix[sy][sx]
+    import math
+    for step in range(64):  # dashed aura ring
+        a = step / 64 * 2 * math.pi
+        if (step // 4) % 2 == 0:
+            x, y = round(8.5 + 8.1 * math.cos(a)), round(8.5 + 8.1 * math.sin(a))
+            if 0 <= x < S and 0 <= y < S and out[y][x][3] == 0:
+                out[y][x] = hx("59e3f2")
+    return out
+
 here = os.path.dirname(os.path.abspath(__file__))
 outdir = os.path.join(here, "effect-textures")
 os.makedirs(outdir, exist_ok=True)
 for name, fn in (("boost_gold", coin), ("boost_mf", sparkle), ("boost_xp", orb)):
-    pix = fn()
-    open(os.path.join(outdir, name + ".png"), "wb").write(png(pix))
-    big = [[pix[y // 16][x // 16] for x in range(S * 16)] for y in range(S * 16)]
-    open(os.path.join(outdir, name + "@16x.png"), "wb").write(png(big))
-    print(name, "ok")
+    for suffix, pix in ((name, fn()), (name + "_g", globalize(fn()))):
+        open(os.path.join(outdir, suffix + ".png"), "wb").write(png(pix))
+        big = [[pix[y // 16][x // 16] for x in range(S * 16)] for y in range(S * 16)]
+        open(os.path.join(outdir, suffix + "@16x.png"), "wb").write(png(big))
+        print(suffix, "ok")
