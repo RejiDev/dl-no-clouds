@@ -10,7 +10,7 @@ GEMS    = ["gem_atk", "gem_hp", "gem_lifesteal", "gem_leg_atk", "gem_leg_hp", "g
 WEAPONS = ["dagger"]  # dlloot setItemModel("dlforge:<key>") on weapon-class items; handheld parent so it holds like a tool
 FOODS   = ["food_miner_platter", "food_spring_cake", "food_warrior_feast", "food_diver_catch"]  # Chef shop foods (MythicMobs ChefFoods.yml Options.ItemModel)
 CURRENCY = ["coin_gold", "coin_platinum"]  # GUI icons for gold/platinum rewards (DLPass item-model etc.)
-KEYS    = ["key_crypt"]  # CrazyCrates CryptCache physical key (Model Namespace/Id) + DLPass key icons
+KEYS    = ["key_crypt", "key_orange", "key_red", "key_green", "key_cyan"]  # crate keys; key_crypt = yellow-gem (Vote Cache), rest for future cache colors. Purple original: key_crypt_purple_orig.png.bak
 # (folder, [keys], model-parent) — each key needs <folder>/<key>.png; emits dlforge:<key> texture+model+item-definition
 ITEM_TEX = [("crest-textures", CRESTS, "item/generated"),
             ("gem-textures", GEMS, "item/generated"),
